@@ -34,7 +34,7 @@ export const profile = {
   avatar: `${BASE}avatar.webp`,
   resume: `${BASE}mohamed-mahmoud-cv.pdf`,
   summary:
-    "Technical Lead behind a travel booking platform serving 1M+ users a month. Laravel at the core; I design and build across backend, web and mobile, from architecture to release.",
+    "Technical Lead behind a travel booking platform serving 1M+ users a month. Laravel at the core; I design and build across backend, web and mobile, and own quality and delivery from tests and CI/CD to release.",
 };
 
 export const stats = [
@@ -70,12 +70,16 @@ export const skillGroups = [
     skills: ["MySQL (ACID)", "Redis (State Machines)", "Meilisearch", "MongoDB"],
   },
   {
-    title: "Infrastructure",
-    skills: ["Docker", "AWS / S3", "Nginx", "Cloudflare", "CI/CD Pipelines"],
+    title: "Testing & Quality",
+    skills: ["PHPUnit", "Laravel Feature & Unit Tests", "Playwright (E2E)", "PHPStan", "PHP & TypeScript Linting"],
+  },
+  {
+    title: "Infrastructure & Delivery",
+    skills: ["Docker / Compose", "Kubernetes", "Bitbucket Pipelines", "AWS / S3", "Vercel", "Nginx", "Cloudflare"],
   },
   {
     title: "AI & Automation",
-    skills: ["n8n Workflows", "AI Agents", "Evolution API (WhatsApp)", "Telegram Bots", "Meta Graph API", "OpenAI"],
+    skills: ["Model Context Protocol (MCP)", "Claude / ChatGPT Integrations", "AI Coding Agents & Skills", "n8n Workflows", "Evolution API (WhatsApp)", "Meta Graph API"],
   },
 ];
 
@@ -97,7 +101,7 @@ export const experiences: Experience[] = [
       },
       {
         title: "Search & API Performance",
-        body: "Hotel and flight results about 4× faster after indexing, polling and queue-based processing; API request/response about 5× faster after moving the Python search service from SQLAlchemy-based JSON to a Rust-based serializer.",
+        body: "Hotel and flight results about 4× faster after indexing, polling and queue-based processing; result filtering in the web app about 7× faster with indexed lookups and virtualized lists; API request/response about 5× faster after taking part in moving the Python search service from SQLAlchemy-based JSON to a Rust-based serializer.",
       },
       {
         title: "Hotel Mapping",
@@ -105,11 +109,19 @@ export const experiences: Experience[] = [
       },
       {
         title: "Order State Machine",
-        body: "Moved order handling onto an explicit state machine and shipped B2B order operations end to end: void, refunds, PNR import, hold orders, invoices, balances and top-ups.",
+        body: "Moved order handling onto an explicit state machine and shipped B2B order operations end to end: void with fee preview, refunds, PNR retrieval and import, hold orders, invoices, balances and top-ups.",
       },
       {
         title: "Laravel Booking & Finance Core",
-        body: "Built eSIM, baggage protection and blind-choice fares behind feature flags and fixed markup calculations; worked on multi-currency conversion, agency wallets on ACID MySQL ledgers and a payment-gateway factory.",
+        body: "Built eSIM, baggage protection and blind-choice fares behind feature flags and fixed markup calculations; worked on multi-currency conversion, agency wallets on ACID MySQL ledgers and a payment-gateway factory (Stripe, PayPal).",
+      },
+      {
+        title: "Testing & Code Quality",
+        body: "Laravel feature and unit tests with PHPUnit (mocks and test data), end-to-end tests with Playwright, and PHP and TypeScript linting with PHPStan static analysis to keep the code well structured.",
+      },
+      {
+        title: "CI/CD & Deployment",
+        body: "Bitbucket Pipelines that build, test and deploy automatically; Docker and Docker Compose for services and local environments, Kubernetes for orchestration on AWS servers, and frontend apps deployed to Vercel from the pipeline or straight from a branch.",
       },
       {
         title: "Multi-Tenant Scalability",
@@ -125,16 +137,20 @@ export const experiences: Experience[] = [
       },
       {
         title: "Mobile Multi-Branding",
-        body: "Led the React Native 0.85 + Expo SDK 56 modernization of the multi-brand apps (Destinia, Tripklik) with EAS multi-brand builds and per-brand runtime configuration.",
+        body: "Led the React Native 0.85 + Expo SDK 56 modernization of the multi-brand apps (Destinia, Tripklik) with EAS multi-brand builds, per-brand runtime configuration, and Kotlin and Swift build fixes.",
+      },
+      {
+        title: "AI-Assisted Engineering",
+        body: "Set up AI-assisted engineering for the team: agent guides, reusable skills and safety rules drawn from real incidents.",
       },
     ],
-    tags: ["FastAPI", "Laravel", "Next.js", "React Native", "Redis", "MySQL", "Meilisearch", "Docker", "Vercel"],
+    tags: ["Laravel", "FastAPI", "Next.js", "React Native", "Redis", "MySQL", "Meilisearch", "PHPUnit", "Playwright", "Docker", "Kubernetes", "Vercel"],
   },
   {
     role: "Senior Software Engineer",
     company: "Ivas",
     location: "Cairo, Egypt",
-    period: "Feb 2019 — Jun 2021",
+    period: "Feb 2019 — Oct 2022",
     bullets: [
       {
         title: "Enterprise Telecom Integrations",
@@ -245,6 +261,24 @@ export const projects: Project[] = [
     accent: "#a78bfa",
   },
   {
+    slug: "quran-journey",
+    name: "Quran Journey (رحلة مع القرآن)",
+    tagline: "3D Exploration Game for Children (Web PWA & Android)",
+    description:
+      "A 3D game for children: walk a golden-hour farming valley, meet villagers, hear a story from the Quran, then listen to the verses in an authentic recitation. Built with React Three Fiber on WebGL 2, with characters and environment made in Blender, playable offline as a PWA and packaged for Android with Capacitor.",
+    highlights: [
+      "Stories live in one JSON file, so a new encounter needs no code changes",
+      "Toon water, terrain splat and wind shaders, instanced vegetation and post-processing with adaptive quality",
+      "Story categories with coin-gated progress, three difficulty levels, a world map, a journal and A* guide paths",
+      "Touch joystick and camera gestures for phones and tablets, keyboard and mouse on desktop",
+      "Arabic-first interface; Quran text and recitation from Quran.com",
+    ],
+    stack: ["React 19", "React Three Fiber", "three.js", "GLSL", "Blender", "Vite", "PWA", "Capacitor"],
+    cover: `${BASE}projects/quran-journey/quran-journey-cover.webp`,
+    gallery: [`${BASE}projects/quran-journey/quran-journey-cast.webp`],
+    accent: "#e9b949",
+  },
+  {
     slug: "webcamo",
     name: "Webcamo",
     tagline: "Your Phone as a Studio Webcam over USB (iOS, Android & Desktop)",
@@ -319,6 +353,45 @@ export const projects: Project[] = [
     ],
     video: `${BASE}projects/mic-clean/mic-clean-intro.mp4`,
     accent: "#ff9e7d",
+  },
+  {
+    slug: "write-assist",
+    name: "WriteAssist",
+    tagline: "Grammar, Rewrite & Translation Assistant (Desktop + Browser Extension)",
+    description:
+      "A free, privacy-friendly writing assistant for Linux, macOS and Windows, plus a Chromium browser extension that works in Gmail, Slack, LinkedIn and any text box. Grammar and spelling through LanguageTool, AI rewrites and smart replies through Gemini or OpenRouter, and Arabic ↔ English translation.",
+    highlights: [
+      "Click-to-fix grammar suggestions with Accept All, plus fix-by-sentence at the cursor",
+      "Rewrite in six tones and generate three reply options for emails and chats",
+      "Personal dictionary stored locally; no telemetry and configurable endpoints",
+      "Python modular monolith (domain / application / infrastructure) with a single composition root and AST-checked boundaries",
+      "Release builds for all three OSes: .deb, Homebrew cask and a Windows installer",
+    ],
+    stack: ["Python", "LanguageTool", "Gemini", "OpenRouter", "Chrome Extension", "GitHub Actions"],
+    cover: `${BASE}projects/write-assist/write-assist-cover.webp`,
+    gallery: [
+      `${BASE}projects/write-assist/write-assist-overlay.webp`,
+      `${BASE}projects/write-assist/write-assist-extension.webp`,
+    ],
+    video: `${BASE}projects/write-assist/write-assist-intro.mp4`,
+    accent: "#2563eb",
+  },
+  {
+    slug: "mac-control",
+    name: "Mac Control",
+    tagline: "Drive a Linux Laptop with a Mac's Trackpad over Wi-Fi",
+    description:
+      "Open one link in Chrome on the Mac, click once, and the Mac's trackpad, clicks, scroll and keyboard control the Linux machine next to it, with nothing to install on the Mac. Measured on the laptop, a move reaches the cursor in about 1.15 ms.",
+    highlights: [
+      "Native input with libnut's per-call delays set to zero, and moves in the same tick batched into one injection",
+      "WebSocket with TCP_NODELAY and tiny JSON frames; the page uses pointerrawupdate to skip the wait for the next frame",
+      "⌘ acts as Ctrl, physical key codes, pixel-accurate trackpad scroll and no stuck keys on disconnect",
+      "Pairing key in the URL fragment, constant-time comparison, Origin checks and key rotation",
+    ],
+    stack: ["Node.js", "WebSockets", "libnut", "X11 / XTest", "systemd"],
+    cover: `${BASE}projects/mac-control/mac-control-architecture.webp`,
+    gallery: [],
+    accent: "#22c55e",
   },
   {
     slug: "7alm",
